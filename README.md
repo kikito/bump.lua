@@ -291,7 +291,8 @@ You could then use the collisions returned like so:
 
 ``` lua
 function movePlayer(player, dt)
-  local goalX, goalY = player.vx * dt, player.vy * dt
+  local goalX = player.x + player.vx * dt
+  local goalY = player.y + player.vy * dt
   local actualX, actualY, cols, len = world:move(player, goalX, goalY, playerFilter)
   player.x, player.y = actualX, actualY
   for i=1,len do
@@ -322,11 +323,12 @@ The equivalent code to the previous example using `check` would be:
 
 ``` lua
 function movePlayer(player, dt)
-  local goalX, goalY = player.vx * dt, player.vy * dt
-  local actualX, actualY, cols, len = world:check(player, goalX, goalY)
+  local goalX = player.x + player.vx * dt
+  local goalY = player.y + player.vy * dt
+  local actualX, actualY, cols, len = world:check(player, goalX, goalY, playerFilter)
   world:update(player, actualX, actualY) -- update the player's rectangle in the world
   player.x, player.y = actualX, actualY
-  ... <deal with the collisions as before>
+  -- Deal with cols as in the move example.
 end
 ```
 
